@@ -1,0 +1,10 @@
+import { z } from 'zod';
+
+export const submitRepairOrderInputSchema = z.object({
+  submitterId: z.string().trim().min(1),
+  building: z.string().trim().min(1),
+  room: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+});
+
+export type SubmitRepairOrderInput = z.infer<typeof submitRepairOrderInputSchema>;

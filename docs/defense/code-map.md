@@ -11,11 +11,12 @@
 ├─ vitest.config.ts          # environment: node
 ├─ .gitignore                # node_modules / dist / *.db / *.db-shm / *.db-wal
 ├─ src/
-│  ├─ entities/              # 带装饰器的实体类：表结构唯一真源（每轮按已签字 AC 增量增加；当前为空）
-│  ├─ domain/                # 纯业务规则 + Zod 输入 schema；不 import infra
-│  ├─ use-cases/             # 用例入口：一个业务动作一个函数；验收测试默认打这一层
+│  ├─ entities/              # 带装饰器的实体类：表结构唯一真源（迭代 1：RepairOrder.ts）
+│  ├─ domain/                # 纯业务规则 + Zod 输入 schema；不 import infra（daily-limit.ts、repair-order.ts）
+│  ├─ use-cases/             # 用例入口：一个业务动作一个函数；验收测试默认打这一层（submit-repair-order.ts、list-repair-orders.ts）
 │  ├─ infra/
 │  │  └─ data-source.ts      # createDataSource()：better-sqlite3 + synchronize: true + dropSchema: false
+│  ├─ app.ts                 # 领域服务组装入口 createApp(database)：持 DataSource，暴露用例函数与 close()
 │  └─ cli.ts                 # 本地工具形态入口：初始化 DataSource，调 use-cases（随迭代增量补充）
 ├─ tests/
 │  ├─ *.test.ts              # 验收测试（随迭代按闸门 A1 的「测试」字段建文件）
@@ -38,4 +39,4 @@
 
 | 迭代 | 实体类 | 表 | 被哪条 AC 逼出来 | 状态 |
 |---|---|---|---|---|
-| —— | （待迭代 1 闸门签字后补：报修单 RepairOrder） | —— | —— | 未开始 |
+| 1（半天 2） | `src/entities/RepairOrder.ts`：id（integer 自增主键）/ building / room / description / status / submitterId / submitTime（varchar，ISO 时间串） | `repair_orders` | AC-1.1、AC-1.6 | 已建，注册进 `createDataSource().entities`，`synchronize()` 自动建表 |
