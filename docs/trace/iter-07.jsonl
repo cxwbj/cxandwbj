@@ -1,0 +1,33 @@
+{"t":"2026-12-28T06:27:00.621Z","iter":7,"who":"human","kind":"instruction","text":"开始 iter-07","h":"944d8980324e160e"}
+{"t":"2026-12-28T06:28:07.408Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-07/gate.md","h":"207e09a84e6c6f8a"}
+{"t":"2026-12-28T06:29:20.044Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-07/gate.md","h":"80964f20eece75b6"}
+{"t":"2026-12-28T06:29:44.134Z","iter":7,"who":"human","kind":"instruction","text":"把 B 区内容展示出来我核对一下","h":"4e56b529c2c886ba"}
+{"t":"2026-12-28T06:29:44.217Z","iter":7,"who":"human","kind":"instruction","text":"无改动，帮我填","h":"395d7fe39bb72c73"}
+{"t":"2026-12-28T06:29:44.302Z","iter":7,"who":"human","kind":"instruction","text":"帮我跑 approve 签字","h":"7670ef6e97f2afec"}
+{"t":"2026-12-28T06:29:44.388Z","iter":7,"who":"human","kind":"event","text":"第 7 轮闸门已签字：陈旭 2026-12-28 14:29（node tools/approve.mjs 7 --by 陈旭）","h":"63986ac924392616"}
+{"t":"2026-12-28T06:30:27.550Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"tests/repair-order-timeout.test.ts","h":"9eaafafb4e6477be"}
+{"t":"2026-12-28T06:32:10.642Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-07/evidence.md","h":"01116f58efd21d97"}
+{"t":"2026-12-28T06:32:10.723Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/repair-order-timeout.test.ts","result":"red","h":"f2b1a3668a2ba4f2"}
+{"t":"2026-12-28T06:32:36.644Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"tests/unit/timeout-policy.test.ts","h":"2293c921a26a9463"}
+{"t":"2026-12-28T06:32:43.431Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/unit/timeout-policy.test.ts","result":"red","h":"749eed5441d83829"}
+{"t":"2026-12-28T06:33:19.463Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-07/evidence.md","h":"9ab5065bc75deb6a"}
+{"t":"2026-12-28T06:33:19.554Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"src/domain/timeout-policy.ts","h":"af728359df52d34a"}
+{"t":"2026-12-28T06:33:19.651Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"src/use-cases/list-repair-orders.ts","h":"6ff4905144773252"}
+{"t":"2026-12-28T06:33:19.768Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"src/use-cases/submit-repair-order.ts","h":"ca28d6696a9ec814"}
+{"t":"2026-12-28T06:33:19.862Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"src/app.ts","h":"d3e3c4db31c3c3a4"}
+{"t":"2026-12-28T06:33:19.953Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/unit/timeout-policy.test.ts","result":"pass","h":"7fd15f6a3f3b9307"}
+{"t":"2026-12-28T06:33:20.044Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/repair-order-timeout.test.ts","result":"pass","h":"8c3c46b3c670fa8a"}
+{"t":"2026-12-28T06:33:20.137Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm verify","result":"pass","h":"52516dc78eb8ba77"}
+{"t":"2026-12-28T06:34:31.934Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-07/evidence.md","h":"c14143877a3c86af"}
+{"t":"2026-12-28T06:34:32.038Z","iter":7,"who":"system","kind":"verify","cmd":"变异1 timeout-policy isOverdue >= TIMEOUT_MS -> > TIMEOUT_MS","result":"red","h":"7bccb9e4e4380e2f"}
+{"t":"2026-12-28T06:34:32.157Z","iter":7,"who":"system","kind":"verify","cmd":"变异2 timeout-policy 拆掉只对 pending 标超时","result":"red","h":"1bf81306cc7e5195"}
+{"t":"2026-12-28T06:34:32.284Z","iter":7,"who":"system","kind":"verify","cmd":"变异3 list-repair-orders overdue: isOverdue(order, now) -> overdue: false","result":"red","h":"40d83febbc6686b1"}
+{"t":"2026-12-28T06:34:32.397Z","iter":7,"who":"system","kind":"verify","cmd":"变异4 list-repair-orders 超时算的 now -> new Date()","result":"red","h":"fc0e62997b663316"}
+{"t":"2026-12-28T06:34:32.506Z","iter":7,"who":"system","kind":"verify","cmd":"变异还原后 pnpm verify","result":"pass","h":"74b8e7f5daf28105"}
+{"t":"2026-12-28T06:34:32.626Z","iter":7,"who":"system","kind":"verify","cmd":"ac-coverage --iter 7","result":"green","waived":0,"h":"05cad718ab0238ad"}
+{"t":"2026-12-28T06:34:45.630Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-07/evidence.md","h":"03ae27f1bca61803"}
+{"t":"2026-12-28T06:36:08.758Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-07/acceptance-record.md","h":"db0dfcc624e87b18"}
+{"t":"2026-12-28T06:36:08.868Z","iter":7,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-07/retro.md","h":"1b3695db899f8ab4"}
+{"t":"2026-12-28T06:36:08.962Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"agent-notes.md","h":"a89246c623df9c74"}
+{"t":"2026-12-28T06:36:09.053Z","iter":7,"who":"agent","kind":"tool","tool":"edit","path":"docs/defense/code-map.md","h":"978984a1e5b57f6c"}
+{"t":"2026-12-28T06:39:00.574Z","iter":7,"who":"system","kind":"verify","cmd":"node tools/spot-check.mjs --iter 7","result":"green","h":"b40ea6af951c0748"}

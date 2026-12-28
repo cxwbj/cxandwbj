@@ -10,6 +10,7 @@ export type SubmitRepairOrderResult =
 export async function submitRepairOrder(
   ds: DataSource,
   input: SubmitRepairOrderInput,
+  now: Date = new Date(),
 ): Promise<SubmitRepairOrderResult> {
   const parsed = submitRepairOrderInputSchema.safeParse(input);
   if (!parsed.success) {
@@ -19,7 +20,7 @@ export async function submitRepairOrder(
 
   const data = parsed.data;
   const repo = ds.getRepository(RepairOrder);
-  const { start, end } = localDayRange(new Date());
+  const { start, end } = localDayRange(now);
   const todayCount = await repo
     .createQueryBuilder('o')
     .where('o.submitterId = :submitterId', { submitterId: data.submitterId })
@@ -36,7 +37,7 @@ export async function submitRepairOrder(
     repo.create({
       ...data,
       status: 'pending',
-      submitTime: new Date().toISOString(),
+      submitTime: now.toISOString(),
     }),
   );
   return { ok: true, id: saved.id };
