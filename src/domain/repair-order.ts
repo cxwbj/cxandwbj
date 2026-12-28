@@ -22,3 +22,11 @@ export const grabRepairOrderInputSchema = z.object({
 });
 
 export type GrabRepairOrderInput = z.infer<typeof grabRepairOrderInputSchema>;
+
+export const updateRepairOrderStatusInputSchema = z.object({
+  workerId: z.string().trim().min(1),
+  orderId: z.number().int().positive(),
+  nextStatus: z.enum(['pending', 'assigned', 'processing', 'completed']),
+});
+
+export type UpdateRepairOrderStatusInput = z.infer<typeof updateRepairOrderStatusInputSchema>;
