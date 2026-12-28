@@ -7,7 +7,15 @@ import {
   cancelRepairOrder,
   type CancelRepairOrderResult,
 } from './use-cases/cancel-repair-order';
-import type { CancelRepairOrderInput, SubmitRepairOrderInput } from './domain/repair-order';
+import {
+  grabRepairOrder,
+  type GrabRepairOrderResult,
+} from './use-cases/grab-repair-order';
+import type {
+  CancelRepairOrderInput,
+  GrabRepairOrderInput,
+  SubmitRepairOrderInput,
+} from './domain/repair-order';
 import type { RepairOrder } from './entities/RepairOrder';
 import { listRepairOrdersBySubmitter } from './use-cases/list-repair-orders';
 
@@ -21,6 +29,8 @@ export async function createApp(database = ':memory:') {
       submitRepairOrder(ds, input),
     cancelRepairOrder: (input: CancelRepairOrderInput): Promise<CancelRepairOrderResult> =>
       cancelRepairOrder(ds, input),
+    grabRepairOrder: (input: GrabRepairOrderInput): Promise<GrabRepairOrderResult> =>
+      grabRepairOrder(ds, input),
     listRepairOrdersBySubmitter: (submitterId: string): Promise<RepairOrder[]> =>
       listRepairOrdersBySubmitter(ds, submitterId),
     close: async (): Promise<void> => {

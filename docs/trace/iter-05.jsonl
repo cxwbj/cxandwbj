@@ -1,0 +1,32 @@
+{"t":"2026-12-28T05:44:47.005Z","iter":5,"who":"human","kind":"instruction","text":"开 iter-05 分支，开始 AC-1.2 并发抢单","h":"56ff157f8fc11cae"}
+{"t":"2026-12-28T05:46:34.390Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-05/gate.md","h":"28e8747bf776dae7"}
+{"t":"2026-12-28T05:49:31.980Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"tests/repair-order-grab.test.ts","h":"f245b7e89e09446e"}
+{"t":"2026-12-28T05:49:32.076Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-05/evidence.md","h":"eb4e5dd53255e75d"}
+{"t":"2026-12-28T05:49:32.176Z","iter":5,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/repair-order-grab.test.ts","result":"red","h":"74e1ee7e115ec534"}
+{"t":"2026-12-28T05:54:46.581Z","iter":5,"who":"human","kind":"instruction","text":"在那个界面签字（PowerShell 跑 approve.mjs 5 报 B 区未审完，截图）","h":"acd86165fff820f5"}
+{"t":"2026-12-28T05:54:46.673Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-05/gate.md","h":"fe6beae45ac39000"}
+{"t":"2026-12-28T05:54:46.767Z","iter":5,"who":"human","kind":"event","text":"第 5 轮闸门已签字：陈旭 2026-12-28 13:55（node tools/approve.mjs 5 --by 陈旭）","h":"e9f0d01307bd5c4e"}
+{"t":"2026-12-28T05:54:46.872Z","iter":5,"who":"system","kind":"verify","cmd":"ac-coverage --iter 5","result":"red","waived":0,"h":"ba6a2c0f1bd43aca"}
+{"t":"2026-12-28T05:56:52.426Z","iter":5,"who":"system","kind":"verify","cmd":"ac-coverage --iter 5","result":"green","waived":0,"h":"6ea80f104e8b31dc"}
+{"t":"2026-12-28T05:57:05.461Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"src/entities/RepairOrder.ts","h":"9ee68c7b8349eaed"}
+{"t":"2026-12-28T05:57:05.544Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"tests/unit/grab-policy.test.ts","h":"0799a58e5ea2df70"}
+{"t":"2026-12-28T05:57:05.622Z","iter":5,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/unit/grab-policy.test.ts","result":"red","h":"557884361aff12f3"}
+{"t":"2026-12-28T05:57:05.714Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"src/domain/grab-policy.ts","h":"7c86a2d8f54e1708"}
+{"t":"2026-12-28T05:57:05.807Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"src/use-cases/grab-repair-order.ts","h":"779dbd7edf2d90fe"}
+{"t":"2026-12-28T05:57:05.889Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"src/domain/repair-order.ts","h":"5f41000bfbcea78d"}
+{"t":"2026-12-28T05:57:05.974Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"src/app.ts","h":"cb0e2ee3d65f47a0"}
+{"t":"2026-12-28T05:57:06.061Z","iter":5,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/unit/grab-policy.test.ts","result":"pass","h":"496ff8832d29e928"}
+{"t":"2026-12-28T05:57:06.146Z","iter":5,"who":"system","kind":"verify","cmd":"pnpm exec vitest run tests/repair-order-grab.test.ts","result":"pass","h":"92f68abc7d98b271"}
+{"t":"2026-12-28T05:57:06.243Z","iter":5,"who":"system","kind":"verify","cmd":"pnpm verify","result":"pass","h":"e195865a26ef5971"}
+{"t":"2026-12-28T05:57:06.343Z","iter":5,"who":"system","kind":"verify","cmd":"变异1 grab-repair-order 条件更新去掉 status=:pending","result":"red","h":"fc7918f7e891450b"}
+{"t":"2026-12-28T05:57:06.423Z","iter":5,"who":"system","kind":"verify","cmd":"变异2 grab-repair-order affected === 1 -> >= 0","result":"red","h":"991f049d40406e27"}
+{"t":"2026-12-28T05:57:06.513Z","iter":5,"who":"system","kind":"verify","cmd":"变异3 grab-repair-order set 丢 assigneeId","result":"red","h":"c437f4f7b01559f1"}
+{"t":"2026-12-28T05:57:06.600Z","iter":5,"who":"system","kind":"verify","cmd":"变异4 canGrabOrder 恒 true + 条件更新去掉 status=:pending","result":"red","h":"2438e418e16b5b49"}
+{"t":"2026-12-28T05:57:06.684Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-05/evidence.md","h":"572ebdca5c4df38e"}
+{"t":"2026-12-28T06:00:44.102Z","iter":5,"who":"human","kind":"instruction","text":"继续","h":"98debe1c4bf4e1b0"}
+{"t":"2026-12-28T06:00:44.261Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-05/acceptance-record.md","h":"31d2ec3567acda55"}
+{"t":"2026-12-28T06:00:44.383Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"docs/iter-05/acceptance-record.md","h":"4c63d509e4ebfd4a"}
+{"t":"2026-12-28T06:00:44.505Z","iter":5,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-05/retro.md","h":"a299d7c745de39a6"}
+{"t":"2026-12-28T06:00:44.638Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"agent-notes.md","h":"a439b9ac1126a080"}
+{"t":"2026-12-28T06:00:44.756Z","iter":5,"who":"agent","kind":"tool","tool":"edit","path":"docs/defense/code-map.md","h":"e3fdf5740698ce70"}
+{"t":"2026-12-28T06:00:50.031Z","iter":5,"who":"system","kind":"verify","cmd":"node tools/spot-check.mjs --iter 5","result":"green","h":"1388edd61d72b1c7"}

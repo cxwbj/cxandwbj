@@ -22,4 +22,7 @@ export class RepairOrder {
 
   @Column('varchar', { length: 32 })
   submitTime!: string;
+
+  @Column('varchar', { length: 64, nullable: true })
+  assigneeId!: string | null;
 }
