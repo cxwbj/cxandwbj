@@ -38,6 +38,22 @@
 
 ---
 
+## 第 5 轮 · 陈旭
+
+1. **我让 agent 做了什么**：让 agent 起草第 5 轮闸门 `docs/iter-05/gate.md`（AC-1.2 续编成 AC-1.2.1~1.2.4：正常抢单 / 10 人并发 / 后到者被拒 / 非待受理被拒）；我在 PowerShell 跑 `node tools/approve.mjs 5 --by 陈旭` 被「B 区未审完」拦下后，逐条核对补填 B 区再签字（`h:17ede5d39705bb75`）。
+2. **它错在哪**：A3 只写了 3 条变异，其中变异 1（去掉条件更新的 `status = :pending`）和变异 2（`affected === 1` 放宽成 `>= 0`）都只作用在 SQL 条件更新上，而 AC-1.2.3 / AC-1.2.4 的顺序拒绝在 `canGrabOrder` 预检就返回了——跑出来只有 AC-1.2.2 变红，AC-1.2.4 一条变异都没打红，A3 的覆盖面不够。
+3. **我怎么发现的**：逐条看变异输出的失败列表（变异 1 / 2 只有 1 failed，都是 AC-1.2.2），确认 AC-1.2.4 没被打红后补了变异 4（把 `canGrabOrder` 改成恒 true + 条件更新只按 id）才让 AC-1.2.2 / 1.2.3 / 1.2.4 一起变红，并在 evidence.md 里写明原因（证据：`docs/iter-05/gate.md:112-114`、`docs/iter-05/evidence.md` 变异 1~4 段）。
+
+---
+
+## 第 5 轮 · 王冰杰
+
+1. **我让 agent 做了什么**：按签字的 AC-1.2.1~1.2.4 先写抢单判定单元测试 `tests/unit/grab-policy.test.ts` 和验收测试 `tests/repair-order-grab.test.ts`，先红后绿；再写 `src/domain/grab-policy.ts` 与 `src/use-cases/grab-repair-order.ts`（条件更新落库），跑 4 处变异并还原后重跑 `pnpm verify`。
+2. **它错在哪**：`pnpm verify` 全绿后跑 `node tools/ac-coverage.mjs --iter 5` 仍报 W3 提示 `cancel-policy.test.ts`、`daily-limit.test.ts`、`data-source.test.ts` 缺红/绿证据，差点被当成"本轮证据缺失"去补；另外单元测试的"红"只是 `Cannot find module '../../src/domain/grab-policy'`（缺文件），不是业务规则不成立。
+3. **我怎么发现的**：跑 `ac-coverage --iter 5` 看 W3 名单，翻 `docs/iter-02/evidence.md`、`docs/iter-03/evidence.md` 确认是前几轮的旧 unit 文件，在 `docs/iter-05/evidence.md` 末尾写明原因；单元测试留了模块缺失红 → 实现后 5 条绿两次输出，验收测试红绿与变异输出逐条核对（证据：`docs/iter-05/evidence.md` 底部说明、`tests/unit/grab-policy.test.ts:15`）。
+
+---
+
 ## 示例（照着写，别抄）
 
 ```

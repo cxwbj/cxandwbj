@@ -15,3 +15,10 @@ export const cancelRepairOrderInputSchema = z.object({
 });
 
 export type CancelRepairOrderInput = z.infer<typeof cancelRepairOrderInputSchema>;
+
+export const grabRepairOrderInputSchema = z.object({
+  workerId: z.string().trim().min(1),
+  orderId: z.number().int().positive(),
+});
+
+export type GrabRepairOrderInput = z.infer<typeof grabRepairOrderInputSchema>;
