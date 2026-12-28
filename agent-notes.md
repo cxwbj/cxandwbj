@@ -22,6 +22,22 @@
 
 ---
 
+## 第 3 轮 · 陈旭
+
+1. **我让 agent 做了什么**：我先拍板把 PRD §11 #2 的撤销口径定成「物理删除 + 当日计数减 1」，让 agent 同步回写 PRD §4.1/§4.2/§10/§11 并起草第 3 轮闸门 `docs/iter-03/gate.md`（AC-1.3 续编成 AC-1.3.1~1.3.4）；签字后再让它写 `tests/repair-order-cancel.test.ts` 看红、实现 `cancelRepairOrder` 到绿并跑 3 处变异。
+2. **它错在哪**：起草闸门时顺手把 B 区也预填成了占位（`#### B-AC-1.3.1（待学生填写）` 和三条「已核对，无改动（时间待填）」），等于 AI 替学生写审核痕迹；A3 变异 1 只预判了 AC-1.3.1 / 1.3.3 变红，实际跑出来 AC-1.3.4 也一起红（撤销被拒导致计数回退不了）。
+3. **我怎么发现的**：对照模板「B 区由学生逐条批注、AI 不许填」把 B 区清成格式提示，自己逐条核对、填 B1/B2 后再 `approve.mjs 3 --by 陈旭` 签字（`h:de4aa88152b3e684`）；跑变异 1 看到 3 条失败，回头在 `docs/iter-03/evidence.md` 的变异 1 段落如实标了 AC-1.3.1/1.3.3/1.3.4，没按 A3 的预判只标两条（证据：`docs/iter-03/gate.md:134-148`、`docs/iter-03/gate.md:179`、`docs/iter-03/evidence.md` 变异 1 段）。
+
+---
+
+## 第 3 轮 · 王冰杰
+
+1. **我让 agent 做了什么**：按签字的 AC-1.3.1~1.3.4 写撤销判定单元测试 `tests/unit/cancel-policy.test.ts`（自己的待受理可撤；他人单 / assigned / processing / completed 不可撤）和验收测试 `tests/repair-order-cancel.test.ts`，先红后绿；再按 A3 做 3 处变异、还原后重跑 `pnpm verify`。
+2. **它错在哪**：`pnpm verify` 全绿后它以为 `ac-coverage` 也就全绿了，结果 W3 仍报 `daily-limit.test.ts`、`data-source.test.ts` 缺红/绿证据——那是第 2 轮的旧 unit 文件，本轮没重复粘贴，差点被当成"本轮证据缺失"去补；另外变异 3（`repo.delete` 改软删除）里 AC-1.3.4 红在「补交第 4 张被拒」（`tests/repair-order-cancel.test.ts:93`），不是直接断言计数，不逐条看输出会误以为 AC-1.3.4 没变红。
+3. **我怎么发现的**：跑 `node tools/ac-coverage.mjs --iter 3` 看到 W2/W3 的提示，翻 `docs/iter-02/evidence.md` 确认旧文件已有证据，在 `docs/iter-03/evidence.md` 末尾写明原因；逐条看变异输出（`docs/iter-03/evidence.md` 变异 1~3 段），确认每条 AC 至少被一处变异打红后才提交（证据：`docs/iter-03/evidence.md` 底部说明、`tests/unit/cancel-policy.test.ts:14`）。
+
+---
+
 ## 示例（照着写，别抄）
 
 ```

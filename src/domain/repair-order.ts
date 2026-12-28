@@ -8,3 +8,10 @@ export const submitRepairOrderInputSchema = z.object({
 });
 
 export type SubmitRepairOrderInput = z.infer<typeof submitRepairOrderInputSchema>;
+
+export const cancelRepairOrderInputSchema = z.object({
+  studentId: z.string().trim().min(1),
+  orderId: z.number().int().positive(),
+});
+
+export type CancelRepairOrderInput = z.infer<typeof cancelRepairOrderInputSchema>;
