@@ -70,6 +70,22 @@
 
 ---
 
+## 第 7 轮 · 陈旭
+
+1. **我让 agent 做了什么**：让 agent 起草第 7 轮闸门 `docs/iter-07/gate.md`（AC-1.4 续编成 AC-1.4.1~1.4.4：47h59m/48h 边界且不写库、超时单仍可被抢并走完处理中→已完成、非待受理旧单不超时带对照、端到端全流程回归）；我把 B 区内容核对后确认无改动，让它填 B 区并跑 `node tools/approve.mjs 7 --by 陈旭` 签字（`h:21b37abc2acfc993`）；签字后按 TDD 先写验收测试看红，再写单元测试和实现到绿，并做 4 处变异。
+2. **它错在哪**：A 区自造了一套 PRD 没写死的口径——列表项加 `overdue: boolean` 字段、边界定成「≥ 48 小时」（恰 48h00m 起超时，47h59m 不超时）、限定只有 `status === 'pending'` 才可能超时、给 `createApp` 加可注入时钟 `now?: () => Date`、把阈值落成常量 `TIMEOUT_HOURS = 48` 而不新建 config 文件；而且验收测试首轮 4 条全红里，AC-1.4.4 不是超时标记失败，而是先在 `submitTime` 处红——`createApp` 还没接注入时钟，`submitRepairOrder` 仍写真实时间（`06:31:48Z` 而非 T0 `02:00:00Z`）。
+3. **我怎么发现的**：把 A1 每条 Then 与 PRD §4.2 异常表、§4.3 48 小时（暂定）、§7 时间（47h59m 仍待受理、48h 起显示已超时，可注入时钟测）、§10 术语表「已超时」（不是写库终态、不是定时任务改的）逐条对照后，在 B2 里把这套口径记为「AI 最可能脑补的一处」，并确认 A2 写明了不新建 config、不写库、不做定时任务、脏数据评估后仍不做这几处取舍，签字哈希校验通过；跑验收测试看到 4 failed，逐条看失败原因后把「前三条 `overdue` 为 undefined、第四条 `submitTime` 是真实时间」如实写进 evidence.md 红段说明（证据：`docs/iter-07/gate.md:150-153`、`docs/iter-07/gate.md:184`、`docs/iter-07/evidence.md` 首红段说明）。
+
+---
+
+## 第 7 轮 · 王冰杰
+
+1. **我让 agent 做了什么**：按签字的 AC-1.4.1~1.4.4 先写单元测试 `tests/unit/timeout-policy.test.ts`（`TIMEOUT_HOURS` / `TIMEOUT_MS`、47h59m false / 48h 整 true、非 pending 即使 72h 也 false、非法 `submitTime` 按未超时）和验收测试 `tests/repair-order-timeout.test.ts`，先红后绿（验收首轮 4 条全红，单元测试先报 `Cannot find module '../../src/domain/timeout-policy'`）；再写 `src/domain/timeout-policy.ts`，改 `list-repair-orders.ts`（查询时算 `overdue`）、`submit-repair-order.ts`（用注入时钟）与 `app.ts`（`createApp(database, { now })`），用 `run-mutation-timeout.mjs` 做 4 处变异、每处自动还原 `restored: true` 后重跑 `pnpm verify`。
+2. **它错在哪**：4 处变异结果虽都与 A3 预判一致，但变异 3（`overdue: false`）和变异 4（`now` 改成 `new Date()`）都打红 AC-1.4.1 / 1.4.2 / 1.4.3 却都没打红 AC-1.4.4——因为 AC-1.4.4 只断言 `overdue=false`，恒 false 或真实时间（距离 T0 约 4.5 小时 < 48h）算出来恰好也是 false，不是这条断言失效；另外 `ac-coverage --iter 7` 的 W3 名单里多了上一轮新增的 `update-policy.test.ts`，而 `data-source.test.ts` 在 iter-02 建骨架时就写明是直接跑通、没有红证据。
+3. **我怎么发现的**：逐条看 4 份变异输出（`1 failed | 3 passed`、`3 failed | 1 passed` ×3），确认 4 条 AC 每条至少被一处变异打红（AC-1.4.4 由变异 2 打红），并在 evidence.md 说明段写明变异 3 / 4 为何没打红 AC-1.4.4；跑 `node tools/ac-coverage.mjs --iter 7` 看 4 条 AC 全绿、W2/W3 全是旧 unit 文件，翻 `docs/iter-02~06/evidence.md` 核对各自证据位置后在 evidence.md 末尾补脚注（含 `data-source.test.ts` 见 iter-02 末尾说明）（证据：`docs/iter-07/evidence.md` 变异 1~4 段与底部脚注、`tests/unit/timeout-policy.test.ts:6`）。
+
+---
+
 ## 示例（照着写，别抄）
 
 ```

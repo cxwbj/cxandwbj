@@ -1,0 +1,7 @@
+# retro.md · 第 7 轮复盘
+
+## 第 7 轮（2026-12-28）
+
+- **卡在哪 / 怎么解**：要把「待受理超过 48 小时显示已超时」做成可测的判据，三处口径 PRD 没写死——超时用什么字段表示、48 小时边界开闭、怎么不真等 48 小时就能测；而且超时只能在查询时按当前时间算，不能靠定时任务也不能写库（否则单子被抢后状态会矛盾）。解法：领域层 `src/domain/timeout-policy.ts` 抽出 `TIMEOUT_HOURS = 48`、`TIMEOUT_MS` 与 `isOverdue(order, now)`（仅 `status === 'pending'` 且 `now - submitTime >= TIMEOUT_MS`；`submitTime` 非法按未超时处理）；`createApp(database, options?)` 支持注入时钟 `now?: () => Date`（默认 `() => new Date()`），`submitRepairOrder` 用 `now` 写 `submitTime` 与算当日窗口，`listRepairOrdersBySubmitter` 用 `now` 在查询时算出 `overdue` 返回（不落库、不加列），既有调用不传时钟行为不变；闸门把 AC-1.4 续编成 4 段（47h59m/48h 边界且不写库、已超时单仍可被抢并走完 processing→completed 后不再超时、非待受理旧单不超时并带 72h 待受理单对照、端到端全流程回归 提交→撤销→抢单→越权被拒→处理中→已完成），4 处变异（边界 `>=`→`>`、拆 pending 守卫、`overdue: false`、绕开注入时钟改 `new Date()`）结果全部与 A3 预判一致。（证据：`docs/iter-07/gate.md` A0 续编说明与 A1、`docs/iter-07/evidence.md` 变异 1~4 段与 `pnpm verify` 11 个测试文件 51 条全绿）
+- **代价**：没有维修工视角「待受理列表 / 我接的单」查询入口（PRD §3 权限矩阵未给入口，超时标记只挂在学生按提交人查的列表上）；超时阈值是常量 `TIMEOUT_HOURS = 48` 而不是 PRD §4.3 的 `config.timeout.hours` 运行时配置，改阈值要改代码重跑测试（A2 已砍）；不做定时任务、不给 `repair_orders` 加超时列或新状态，`overdue` 只是查询时算出的返回字段（PRD §4.1 步骤 5 / §4.2 / §10 口径如此）；脏数据检测（状态不在枚举内或与 `assigneeId` 矛盾 / `submitTime` 非法时返回「数据异常，请人工核查」）iter-06 A2 写明留到整合轮评估，本轮评估后仍不做（PRD §6 无对应 AC，非法时间按未超时处理）；学生身份调用更新状态入口的角色拦截沿用 iter-06 口径（无角色字段）；不覆盖 CLI 参数解析与退出码。
+- **下轮候选**：本轮是《整体迭代计划》最后一个半天（半天 7），之后无新迭代。收尾可做：PRD §11 #1「实际报修方式调研」（手工调研，不影响代码，仍未做）；互验组 peer-review 未做（一致跳过）；准备答辩——按 `docs/defense/code-map.md` 指认 AC-1.1 / AC-1.6 / AC-1.3 / AC-1.2 / AC-1.5 / AC-1.4 对应代码，并现场演示「提交 → 抢单 → 处理中 → 已完成，列表显示已超时」全流程。
