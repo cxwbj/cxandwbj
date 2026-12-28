@@ -54,6 +54,22 @@
 
 ---
 
+## 第 6 轮 · 陈旭
+
+1. **我让 agent 做了什么**：让 agent 起草第 6 轮闸门 `docs/iter-06/gate.md`（AC-1.5 续编成 AC-1.5.1~1.5.5：两个正常更新 + 越权 / 非法流转 / 不存在的工单三个异常）；我逐条核对五条确认无改动后在 B 区填好并签字（`h:c183d99abb0b39db`）；签字后让它按 TDD 先写验收测试和单元测试看红，再写 `src/domain/update-policy.ts` 与 `src/use-cases/update-repair-order-status.ts` 到绿，并做 4 处变异。
+2. **它错在哪**：A 区自己定了一套 PRD 没写死的口径——自造 `NOT_ASSIGNEE` / `INVALID_STATUS_TRANSITION` 两个业务错误码、「存在 → 归属 → 流转」的判定顺序、无人接的 `pending` 单按「非自己接的单」拒绝；A3 变异 3（状态写回改成 `{ status: existing.status }`）只预判 AC-1.5.1 / 1.5.2 变红，实际跑出来 AC-1.5.3 / 1.5.4 也红了（这两条准备前置数据时用 `updateRepairOrderStatus` 把单推进到 processing / completed，状态没写回导致前置失败）。
+3. **我怎么发现的**：把 A1 每条 Then 的提示语与 PRD §3 权限矩阵、§4.2 异常表（更新 id 不存在 / 非法状态流转）、§10 术语表逐字对照后，在 B2 里把这套口径记为「AI 最可能脑补的一处」并要求提示语逐字一致，签字哈希校验通过；跑变异 3 看到 `4 failed | 1 passed`，按实际失败列表在 evidence.md 如实标了 AC-1.5.1~1.5.4 四条 mutation 并写明原因（证据：`docs/iter-06/gate.md:161-164`、`docs/iter-06/gate.md:195`、`docs/iter-06/evidence.md` 变异 3 段）。
+
+---
+
+## 第 6 轮 · 王冰杰
+
+1. **我让 agent 做了什么**：按签字的 AC-1.5.1~1.5.5 先写单元测试 `tests/unit/update-policy.test.ts`（归属 `isAssignee`、合法 / 非法流转 `canTransitionStatus`、错误码与提示语常量）和验收测试 `tests/repair-order-update.test.ts`，先红后绿；再用脚本 `run-mutation.mjs` 依次做 4 处变异（每处自动还原并打印 `restored: true`），还原后重跑 `pnpm verify`。
+2. **它错在哪**：单元测试的「红」只是 `Cannot find module '../../src/domain/update-policy'`（缺文件），不是业务规则不成立；变异 1 / 2 各只打红 1 条 AC（AC-1.5.3 / AC-1.5.4），而变异 3 连带打红 4 条——验收测试准备前置数据时直接调被测入口，把「写回坏掉」的故障放大到了别的用例里，只看单条失败不看原因会以为归属 / 流转断言也错在写回上。
+3. **我怎么发现的**：逐条看 4 份变异输出（`1 failed | 4 passed`、`1 failed | 4 passed`、`4 failed | 1 passed`、`1 failed | 4 passed`），确认 5 条 AC 每条至少被一处变异打红（AC-1.5.1 / 1.5.2 只靠变异 3），与 A3 预判不一致处按实际标注并在 evidence.md 说明段写明；再跑 `ac-coverage --iter 6` 看到 W2 / W3 名单里多了上一轮新增的 `grab-policy.test.ts`，确认全是旧 unit 文件后在 evidence.md 末尾补脚注（证据：`docs/iter-06/evidence.md` 变异 1~4 段与底部说明、`tests/unit/update-policy.test.ts:14`）。
+
+---
+
 ## 示例（照着写，别抄）
 
 ```
