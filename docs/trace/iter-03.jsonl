@@ -17,3 +17,10 @@
 {"t":"2026-12-28T05:33:14.172Z","iter":3,"who":"system","kind":"verify","cmd":"变异1 cancel-policy 状态守卫 !== -> ===","result":"red","h":"51db8d45b098da49"}
 {"t":"2026-12-28T05:33:14.250Z","iter":3,"who":"system","kind":"verify","cmd":"变异2 cancel-policy 归属守卫 -> if (false)","result":"red","h":"f86ef52e862088e2"}
 {"t":"2026-12-28T05:33:14.333Z","iter":3,"who":"system","kind":"verify","cmd":"变异3 cancel-repair-order repo.delete -> repo.update(status=cancelled)","result":"red","h":"e7835748f54569b9"}
+{"t":"2026-12-28T05:35:35.536Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"80710a07205e50b6"}
+{"t":"2026-12-28T05:37:40.415Z","iter":3,"who":"human","kind":"instruction","text":"继续收尾，全部做完","h":"1ba2e0205e1297ae"}
+{"t":"2026-12-28T05:37:40.490Z","iter":3,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-03/acceptance-record.md","h":"13f3d8dd70b720ee"}
+{"t":"2026-12-28T05:37:40.562Z","iter":3,"who":"agent","kind":"tool","tool":"write","path":"docs/iter-03/retro.md","h":"7e18edf5eb8ad1be"}
+{"t":"2026-12-28T05:37:40.636Z","iter":3,"who":"agent","kind":"tool","tool":"edit","path":"agent-notes.md","h":"0dd72b9d02b8d118"}
+{"t":"2026-12-28T05:37:40.710Z","iter":3,"who":"agent","kind":"tool","tool":"edit","path":"docs/defense/code-map.md","h":"ad2fabf32f00d926"}
+{"t":"2026-12-28T05:37:40.787Z","iter":3,"who":"system","kind":"verify","cmd":"node tools/spot-check.mjs --iter 3","result":"green","h":"2a45d2da41b508c9"}
