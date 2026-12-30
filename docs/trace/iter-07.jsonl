@@ -33,3 +33,5 @@
 {"t":"2026-12-28T06:39:00.574Z","iter":7,"who":"system","kind":"verify","cmd":"node tools/spot-check.mjs --iter 7","result":"green","h":"b40ea6af951c0748"}
 {"t":"2026-12-28T11:30:31.271Z","iter":7,"who":"system","kind":"verify","cmd":"ac-coverage --iter 7","result":"green","waived":0,"h":"f69acff7b2935e01"}
 {"t":"2026-12-30T07:14:12.028Z","iter":7,"who":"system","kind":"verify","cmd":"node tools/backtrace.mjs --iter 7 --check","result":"green","h":"4945d812b5413d51"}
+{"t":"2026-12-30T07:44:43.789Z","iter":7,"who":"system","kind":"verify","cmd":"pnpm verify","result":"green","h":"bedab7138909d214"}
+{"t":"2026-12-30T07:44:58.271Z","iter":7,"who":"system","kind":"verify","cmd":"ac-coverage --iter 7","result":"green","waived":0,"h":"48f5b16f182b9ac2"}
