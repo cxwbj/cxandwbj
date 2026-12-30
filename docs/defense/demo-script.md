@@ -4,7 +4,7 @@
 - 选题：宿舍报修抢单与进度追踪工具
 - 演示形态：本地领域服务入口 `createApp(':memory:', { now })`（`src/app.ts`），底层真实 SQLite 内存库，1 张表 `repair_orders`；无 UI、无登录、无 HTTP 接口
 - 覆盖范围：6 条验收标准、19 个验收点 —— AC-1.1（1）、AC-1.6（1）、AC-1.3（4）、AC-1.2（4）、AC-1.5（5）、AC-1.4（4）
-- 配套材料：`docs/defense/code-map.md`（指认代码用）、`docs/iter-0N/acceptance-record.md`、`docs/defense/group-03-packet.md`（教师前置单）
+- 配套材料：`docs/defense/code-map.md`（指认代码用）、`docs/iter-0N/acceptance-record.md`、`docs/defense/group-03-packet.md`（教师前置单）、`docs/defense/git-record.md`（Git 记录与 PR 明细）
 
 > 只演已签字的 6 条 AC，不演计划外内容：没有业务 CLI 子命令（`src/cli.ts` 只初始化/销毁 DataSource）、没有维修工端待抢列表、没有登录/角色表、没有定时任务、超时不落库。
 
