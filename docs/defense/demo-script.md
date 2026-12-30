@@ -11,7 +11,7 @@
 ## 0. 上场前 30 秒自检
 
 - [ ] 终端在仓库根目录 `SD-Training-G03`，分支 `main`，`git status --short` 无输出
-- [ ] 先跑一遍 `NO_COLOR=1 CI=1 pnpm verify` 预热：11 个测试文件、51 条测试全绿（约 3 秒；其中验收测试 5 个文件 19 条）
+- [ ] 先跑一遍 `NO_COLOR=1 CI=1 pnpm verify` 预热：12 个测试文件、56 条测试全绿（约 3 秒；其中验收测试 5 个文件 19 条、非功能验证 1 个文件 5 条）
 - [ ] 记住三个数：6 条 AC / 19 个验收点 / 5 个用例入口（submit、cancel、grab、update、list）
 - [ ] 表 `repair_orders` 共 8 列：id、building、room、description、status、submitterId、submitTime、assigneeId（可空）
 
@@ -20,7 +20,7 @@
 | 时间 | 动作 / 命令 | 讲稿（照着说） | 对应 AC |
 |---|---|---|---|
 | 0:00–0:20 | 不跑命令，指 `code-map.md` 分层图 | 「第 3 组，选题宿舍报修抢单与进度追踪。交付形态是本地领域服务：`createApp(':memory:', { now })` 组装 5 个用例，底层是真实 SQLite 内存库，领域规则在 `domain/`、用例编排在 `use-cases/`。下面按 6 条验收标准走 19 个验收点。」 | — |
-| 0:20–0:40 | `NO_COLOR=1 CI=1 pnpm verify` | 「全量 11 个测试文件 51 条全绿：tsc 类型检查 + 更严格的 lint + 单元测试 + 验收测试。验收测试 5 个文件正好 19 条，后面逐条对应。」 | 全部 |
+| 0:20–0:40 | `NO_COLOR=1 CI=1 pnpm verify` | 「全量 12 个测试文件 56 条全绿：tsc 类型检查 + 更严格的 lint + 单元测试 + 验收测试 + 非功能验证。验收测试 5 个文件正好 19 条，后面逐条对应。」 | 全部 |
 | 0:40–0:55 | 指 `src/use-cases/submit-repair-order.ts:39`、`src/domain/daily-limit.ts:5` | 「AC-1.1 与 AC-1.6 提交和限额：第 3 张提交成功，返回新工单 id，入库 `status='pending'`；当日已满 3 张后第 4 张被拒，返回 `DAILY_LIMIT_EXCEEDED` 和提示『今日报修已达上限（每天最多 3 张）』，拒绝发生在写库之前，库里无新增、当日计数仍为 3。」 | AC-1.1、AC-1.6 |
 | 0:55–1:15 | 指 `src/domain/cancel-policy.ts:10-11`、`src/use-cases/cancel-repair-order.ts:32` | 「AC-1.3 撤销：守卫只有两条——本人（`submitterId === studentId`）且待受理（`status === 'pending'`）；成功走 `repo.delete` 物理删除，列表不再显示，当日计数是现算的所以自然回退 1、释放一个限额名额。撤销他人的待受理单、或撤销自己已接单的，都返回 `CANCEL_NOT_ALLOWED` 和提示『只能撤销自己待受理的工单』，库里数据不动。」 | AC-1.3.1~AC-1.3.4 |
 | 1:15–1:40 | 指 `src/use-cases/grab-repair-order.ts:46-53`（重点 `:48` 与 `:50`） | 「AC-1.2 抢单：并发互斥靠一条条件更新 `UPDATE ... WHERE id = :orderId AND status = 'pending'`，只有 `result.affected === 1` 才算抢到；10 个维修工同时抢同一张单，恰好 1 人成功、其余 9 人返回 `ORDER_ALREADY_TAKEN` 和提示『工单已被抢走』。已接单、处理中、已完成的单在预检 `canGrabOrder` 就被拒；抢到的单 `status='assigned'`、`assigneeId` 绑定该维修工。」 | AC-1.2.1~AC-1.2.4 |
@@ -48,7 +48,7 @@
 - AC-1.5.1 / 1.5.2：`src/use-cases/update-repair-order-status.ts:51` `{ status: nextStatus }` → `{ status: existing.status }`（4 failed）；AC-1.5.4：`src/domain/update-policy.ts:20` 整行改成 `return true;`；AC-1.5.5：`update-repair-order-status.ts:39` 的 `return { ok: false, code: ORDER_NOT_FOUND_CODE, message: ORDER_NOT_FOUND_MESSAGE };` → `return { ok: true };`
 - AC-1.3.2：`src/domain/cancel-policy.ts:10` `if (order.submitterId !== studentId) return false;` → `if (false) return false;`（1 failed）；AC-1.3.1 也可改 `src/use-cases/cancel-repair-order.ts:32` `repo.delete(order.id)` → `repo.update(order.id, { status: 'cancelled' })`（2 failed）
 
-红→绿收尾：还原后先 `git status --short` 确认无改动，再跑一次 `NO_COLOR=1 CI=1 pnpm verify`（11 文件 51 条绿），并确认别把改坏的行 commit 进去。
+红→绿收尾：还原后先 `git status --short` 确认无改动，再跑一次 `NO_COLOR=1 CI=1 pnpm verify`（12 文件 56 条绿），并确认别把改坏的行 commit 进去。
 
 ## 3. 被拒判定与取舍速答（3 分）
 
