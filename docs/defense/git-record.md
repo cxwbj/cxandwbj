@@ -1,14 +1,14 @@
 # Git 记录（git-record）· 第 3 组
 
-> 附录 F 的仓库文件。数据取自 `git log` 与 GitHub API，截至 PR #9 合并（`main @ def0088`，2026-12-30 15:48 +0800）。
-> 此后新增的提交（含本文件经 PR #10 合入）用文末复现命令查看。
+> 附录 F 的仓库文件。数据取自 `git log` 与 GitHub API，截至 PR #10 合并（`main @ a520648`，2026-12-30 16:05 +0800）。
+> 此后新增的提交（含本次重写 README 与新增 `docs/审查导览.md` 的 PR）用文末复现命令查看。
 
 - 仓库：`cxwbj/cxandwbj`（公开），默认分支 `main`
 - 提交作者：`cxwbj <768919886@qq.com>`（中文名与 git 作者不一致的核对办法见 `demo-script.md` §5）
 - 合并方式：PR 均由本组人工点 Merge 生成 merge commit（不 squash、不 rebase）
 - 标签（tag）：无
 
-## 1 PR #1–#9（全部已合并，按合并时间）
+## 1 PR #1–#10（全部已合并，按合并时间）
 
 | PR | 分支 | 分支头提交 | 合并提交 | 合并时间（+0800） | 标题 |
 |---|---|---|---|---|---|
@@ -21,8 +21,9 @@
 | #7 | `docs/peer-review` | `14cb59f` | `9a1abff` | 2026-12-28 19:36 | docs(peer-review): 补五轮 peer-review.md，如实注明组间互验未开展 |
 | #8 | `docs/backtrace-review` | `7c84cc8` | `85e086a` | 2026-12-30 15:19 | docs(backtrace): 补五轮反溯产物（19 条 AC 判定一致）并修正实现文件收集 |
 | #9 | `test/nfr-verify` | `b7460d2` | `def0088` | 2026-12-30 15:48 | test(nfr): 补 PRD §7 非功能验证（5 条） |
+| #10 | `docs/git-record` | `8d76bd4` | `a520648` | 2026-12-30 16:05 | docs(defense): 补 Git 记录（PR #1–#9 与提交明细，如实注明未配 CI） |
 
-其中 PR #1–#5 为五轮迭代（迭代编号沿课程半天号：iter-02、iter-03、iter-05、iter-06、iter-07）；#6–#9 为答辩材料与补测/补记。
+其中 PR #1–#5 为五轮迭代（迭代编号沿课程半天号：iter-02、iter-03、iter-05、iter-06、iter-07）；#6–#10 为答辩材料与补测/补记。
 
 ## 2 五轮迭代的轮末提交
 
@@ -44,6 +45,7 @@
 | #7 | `14cb59f` | 2026-12-28 19:32 | docs(peer-review): 补五轮 peer-review.md，如实注明组间互验未开展 |
 | #8 | `7c84cc8` | 2026-12-30 15:14 | docs(backtrace): 补五轮反溯产物（19 条 AC 判定一致）并修正实现文件收集 |
 | #9 | `b7460d2` | 2026-12-30 15:45 | test(nfr): 补 PRD §7 非功能验证（5 条：响应/1000 条/重启持久化/跨天/隔离） |
+| #10 | `8d76bd4` | 2026-12-30 15:59 | docs(defense): 补 Git 记录（PR #1–#9 与提交明细，如实注明未配 CI） |
 
 ## 4 直接推到 main 的提交（未走 PR，如实列出）
 
@@ -64,7 +66,7 @@
   - 本地 `.git/hooks/pre-commit`：每次 `git commit` 前自动跑 `tools/gate-check.mjs`（本轮批准签字是否有效、有无未签字代码）与 `tools/plan-check.mjs`（PRD ↔ 整体迭代计划一致）；
   - `pnpm verify`（`tsc --noEmit` + lint + `vitest run`）：每轮人工跑，结果记在 `docs/trace/iter-N.jsonl` 的 verify 行；最终 12 文件 56 条全绿（单元 32 + 验收 19 + 非功能 5）；
   - `node tools/ac-coverage.mjs`：五轮全绿（仅 W2/W3 非阻断提示）。
-- **PR 合并**：#1–#9 全部由本组在 GitHub 上人工点 Merge（不 squash），合并提交见 §1。
+- **PR 合并**：#1–#10 全部由本组在 GitHub 上人工点 Merge（不 squash），合并提交见 §1。
 
 ## 6 复现命令
 
