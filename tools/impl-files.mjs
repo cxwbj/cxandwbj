@@ -6,20 +6,19 @@ import path from 'node:path';
  *  抽两个脚本都要用（spot-check 的现场变异、backtrace 的任务包），所以单独一层。
  *  两条硬约束：
  *   · 只认 `src/` 下的 import——测试若 import 了别处，说明它不是验收测试（C4 会拦）
- *   · 有预算（默认 3 个文件 / 400 行）：超了就不是"抽验"，是"通读"，token 会失控
+ *   · 有预算（默认 20 个文件 / 600 行）：超了就不是"抽验"，是"通读"，token 会失控
+ *
+ *  测试常经 `src/app.ts` 这类门面间接调用实现（用例 → domain），所以只读测试直接 import
+ *  的文件会漏掉真正含分支/拒绝判断的代码：收集时按相对 import 广度优先跟随，直到预算用完。
  */
 
 /** @returns {{files:{rel:string,body:string,lines:number}[], note:string}} */
-export function collectImpl(root, testRel, { maxFiles = 3, maxLines = 400 } = {}) {
+export function collectImpl(root, testRel, { maxFiles = 20, maxLines = 600 } = {}) {
   const abs = path.join(root, testRel);
   let txt = '';
   try { txt = fs.readFileSync(abs, 'utf8'); } catch { return { files: [], note: '测试文件读不到' }; }
 
-  const specs = [...txt.matchAll(/(?:from\s+|import\s*\(\s*|require\s*\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)]
-    .map((m) => m[1]);
-
-  const files = [];
-  let budget = maxLines;
+  const relImport = /(?:from\s+|import\s*\(\s*|require\s*\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g;
   const resolve = (base) => {
     // TS 的 import 通常不带扩展名，得自己补：approve → approve.ts / approve/index.ts
     const tries = [base, `${base}.ts`, `${base}.tsx`, `${base}.js`, `${base}.mjs`, path.join(base, 'index.ts')];
@@ -29,19 +28,28 @@ export function collectImpl(root, testRel, { maxFiles = 3, maxLines = 400 } = {}
     return null;
   };
 
-  for (const spec of specs) {
-    const hit = resolve(path.resolve(path.dirname(abs), spec));
-    if (!hit) continue;
+  const files = [];
+  let budget = maxLines;
+  const seen = new Set();
+  const queue = [...txt.matchAll(relImport)]
+    .map((m) => resolve(path.resolve(path.dirname(abs), m[1])))
+    .filter(Boolean);
+
+  while (queue.length && files.length < maxFiles) {
+    const hit = queue.shift();
     const rel = path.relative(root, hit).split(path.sep).join('/');
-    if (!rel.startsWith('src/')) continue;
-    if (files.some((f) => f.rel === rel)) continue;
+    if (!rel.startsWith('src/') || seen.has(rel)) continue;
     let body = '';
     try { body = fs.readFileSync(hit, 'utf8'); } catch { continue; }
     const lines = body.split('\n').length;
-    if (budget - lines < 0) break;
+    if (budget - lines < 0) continue;
+    seen.add(rel);
     budget -= lines;
     files.push({ rel, body, lines });
-    if (files.length >= maxFiles) break;
+    for (const m of body.matchAll(relImport)) {
+      const next = resolve(path.resolve(path.dirname(hit), m[1]));
+      if (next) queue.push(next);
+    }
   }
   return { files, note: '' };
 }

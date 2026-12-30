@@ -24,3 +24,4 @@
 {"t":"2026-12-28T05:37:40.636Z","iter":3,"who":"agent","kind":"tool","tool":"edit","path":"agent-notes.md","h":"0dd72b9d02b8d118"}
 {"t":"2026-12-28T05:37:40.710Z","iter":3,"who":"agent","kind":"tool","tool":"edit","path":"docs/defense/code-map.md","h":"ad2fabf32f00d926"}
 {"t":"2026-12-28T05:37:40.787Z","iter":3,"who":"system","kind":"verify","cmd":"node tools/spot-check.mjs --iter 3","result":"green","h":"2a45d2da41b508c9"}
+{"t":"2026-12-30T07:14:11.816Z","iter":3,"who":"system","kind":"verify","cmd":"node tools/backtrace.mjs --iter 3 --check","result":"green","h":"d17201a79a8e0930"}
